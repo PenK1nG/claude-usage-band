@@ -2,15 +2,13 @@
 
 Claude Code 的用量 mod，在输入框上方显示一行，桌面 app 和终端都能用：
 
-```
-speed 85 t/s    cost $3.27    cache 52m · compacts in 47m
-```
+<img src="docs/screenshot.png" width="795" alt="输入框上方显示 speed 137 t/s、cost $0.74、cache 59m">
 
 | 项目 | 含义 |
 | --- | --- |
 | `speed` | 主会话上一次回复的输出速度（token/秒） |
 | `cost` | 当前会话的累计费用，与 `/cost` 一致 |
-| `cache` | prompt 缓存还有多久过期；少于 10 分钟时变色 |
+| `cache` | prompt 缓存还有多久过期；少于 10 分钟时变色。会话空闲时后面还会显示多久后自动压缩 |
 
 ## 包含两个 mod
 
