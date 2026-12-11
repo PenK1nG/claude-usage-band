@@ -1,0 +1,32 @@
+{
+  "name": "idle-compact",
+  "version": "0.2.0",
+  "description": "Compact an idle session once, shortly before the main thread's prompt cache expires",
+  "userConfig": {
+    "ttlMinutes": {
+      "type": "number",
+      "title": "Prompt cache TTL (minutes)",
+      "description": "How long the main thread's prompt cache lives after a request: 60 for the 1-hour cache, 5 for the 5-minute one",
+      "default": 60
+    },
+    "marginMinutes": {
+      "type": "number",
+      "title": "Compact this many minutes before expiry",
+      "description": "Idle time before compacting is ttlMinutes minus this",
+      "default": 5
+    },
+    "minContextTokens": {
+      "type": "number",
+      "title": "Minimum context to bother",
+      "description": "Skip sessions whose last request was smaller than this many input tokens",
+      "default": 40000
+    },
+    "instructions": {
+      "type": "string",
+      "title": "Compaction instructions",
+      "description": "Text passed as if typed after /compact; empty for a plain /compact",
+      "default": ""
+    }
+  },
+  "types": "./types/index.d.ts"
+}
